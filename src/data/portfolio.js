@@ -1,4 +1,46 @@
 export const projects = [
+  {
+    id: 6,
+    title: "BoviScan",
+    desc: "Livestock identification from smartphone photos of muzzle patterns.",
+    problem: "Identify individual cattle in the field using a smartphone camera.",
+    architecture: { overview: "A Next.js scanner sends photos to a FastAPI backend. YOLOv8 detects cattle, an ONNX model generates biometric embeddings, and FAISS searches for matching vectors." },
+    technicalDecisions: [
+      "Use muzzle patterns as the biometric signal.",
+      "Separate image capture, model inference, and similarity search.",
+      "Manage a dataset of more than 1,470 images for the biometric recognition project.",
+    ],
+    tech: ["Computer vision", "YOLOv8", "ONNX", "FAISS", "FastAPI"],
+    demo: "https://boviscan.vercel.app/",
+    category: "AI / ML",
+  },
+  {
+    id: 7,
+    title: "AtlasFloodAI",
+    desc: "Flood-risk prediction with an interactive dashboard.",
+    problem: "Make model-based flood-risk information easier to explore.",
+    architecture: { overview: "An XGBoost model predicts flood risk and a responsive React interface built with Next.js presents the output." },
+    technicalDecisions: [
+      "Use XGBoost for flood-risk prediction.",
+      "Present the predictions with a map and dashboard charts.",
+    ],
+    tech: ["Machine learning", "XGBoost", "React", "Next.js"],
+    category: "AI / ML",
+  },
+  {
+    id: 8,
+    title: "Aoxi Rentals",
+    desc: "Multi-agency fleet and rental management software for Morocco.",
+    problem: "Give rental agencies one place to track availability, reservations, vehicles, and payments.",
+    architecture: { overview: "A Next.js and TypeScript web app with an installable PWA and separate workspaces for each rental business." },
+    technicalDecisions: [
+      "Use a shared availability grid to compare vehicles and branches across dates.",
+      "Keep each rental business’s data and branding separate.",
+      "Support both desktop operations and mobile access.",
+    ],
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "PWA"],
+    category: "Full Stack",
+  },
   // FLAGSHIP: MERN + AI
   {
     id: 2,
@@ -161,6 +203,10 @@ export const projectCategories = [
 ];
 
 export const certificates = [
+  { id: 5, title: "Astronomer Certified for AI Orchestration Fundamentals", issuer: "Astronomer", date: "Oct 2026" },
+  { id: 6, title: "Google IT Support Specialization", issuer: "Google", date: "Mar 2026" },
+  { id: 7, title: "IT Security: Defense against the digital dark arts", issuer: "Google", date: "Mar 2026" },
+  { id: 8, title: "Google UX Design Specialization", issuer: "Google", date: "Mar 2025" },
   {
     id: 1,
     title: "ODC Orange Bootcamp",
@@ -173,9 +219,9 @@ export const certificates = [
   },
   {
     id: 2,
-    title: "Google Cybersecurity",
+    title: "Google Cybersecurity Specialization",
     issuer: "Google",
-    date: "2024",
+    date: "Dec 2024",
     description: "Professional certification covering security fundamentals, network protection, and incident response",
     image: "certificates/google-cybersecurity.jpg",
     icon: "🛡️",
@@ -183,9 +229,9 @@ export const certificates = [
   },
   {
     id: 3,
-    title: "JavaScript Algorithms",
+    title: "JavaScript Algorithms and Data Structures (Beta)",
     issuer: "freeCodeCamp",
-    date: "2023",
+    date: "Jun 2024",
     description: "Advanced data structures and algorithms certification",
     image: "./certificates/js.png",
     icon: "📜",
@@ -195,7 +241,7 @@ export const certificates = [
     id: 4,
     title: "Responsive Web Design",
     issuer: "freeCodeCamp",
-    date: "2023",
+    date: "May 2024",
     description: "Modern web design certification including HTML5, CSS3, and Accessibility",
     image: "./certificates/responsive.png",
     icon: "📱",
@@ -411,9 +457,9 @@ export const personalInfo = {
   name: "Said Elamri",
   title: "AI Architect × Full Stack Engineer",
   location: "Morocco 🇲🇦",
-  email: "said.elamri.evil@gmail.com",
+  email: "saiidelamri1@gmail.com",
   github: "saidElamri",
-  linkedin: "saidelamri",
+  linkedin: "said-elamri",
   bio: "I turn complex problems into elegant solutions and coffee into code.",
   taglines: [
     "AI Architect × Full Stack Engineer",
@@ -429,3 +475,28 @@ export const personalInfo = {
     { label: "Languages", value: "4", icon: "🌍" },
   ]
 };
+
+
+export const experience = [
+  {
+    title: 'BoviClouds',
+    area: 'Artificial Intelligence Engineer · AgriTech',
+    description: 'I work on smartphone-based livestock identification as part of the BoviClouds team. My work includes computer vision with YOLOv8 and ONNX, and managing a dataset of more than 1,470 images for muzzle-pattern recognition.',
+    link: 'https://www.linkedin.com/posts/said-elamri_agritech-digitalagriculture-artificialintelligence-activity-7486029082523246593-LdT8',
+    linkLabel: 'Read my BoviClouds update',
+  },
+  {
+    title: 'Wassit 3amal',
+    area: 'Recruitment platform · Agadir & Souss-Massa',
+    description: 'A mobile-first recruitment platform that connects skilled workers with employers in Souss-Massa. It supports French, Arabic, Tamazight, and English, with guided worker registration and WhatsApp job sharing. The site prerenders public job and marketing pages so visitors can reach them directly from search.',
+    link: 'https://www.wassit3amal.com/emploi',
+    linkLabel: 'Explore Wassit 3amal',
+  },
+  {
+    title: 'ODC Champions',
+    area: 'Developer competition · 2025',
+    description: 'I teamed up with Ismail El Ghazi and Hamza Aslikh for the ODC Champions qualification round, where we built and debugged our submission together.',
+    link: 'https://ma.linkedin.com/in/ismailelghazi',
+    linkLabel: 'See Ismail’s competition recap',
+  },
+]

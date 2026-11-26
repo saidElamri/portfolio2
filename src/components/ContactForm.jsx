@@ -65,7 +65,7 @@ const ContactForm = () => {
                     <Linkedin className="w-5 h-5" style={{ color: theme.textMuted }} />
                 </a>
                 <a
-                    href="mailto:said.elamri.evil@gmail.com"
+                    href="mailto:saiidelamri1@gmail.com"
                     className="p-3 rounded-xl transition-all hover:scale-105"
                     style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}` }}
                 >

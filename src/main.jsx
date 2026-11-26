@@ -1,20 +1,6 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { LazyMotion, domAnimation, MotionConfig } from 'framer-motion'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
-import { ToastProvider } from './components/Toast.jsx'
-import { MotionProvider } from './providers/MotionProvider.jsx'
-import './index.css'
-import './i18n';
+import './App.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <LazyMotion features={domAnimation}>
-      <MotionProvider>
-        <ToastProvider>
-          <App />
-        </ToastProvider>
-      </MotionProvider>
-    </LazyMotion>
-  </React.StrictMode>,
-)
+createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)

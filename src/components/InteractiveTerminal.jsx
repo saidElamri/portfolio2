@@ -147,7 +147,7 @@ const InteractiveTerminal = ({ onHackerMode }) => {
             case 'contact':
                 output = (
                     <div className="space-y-1">
-                        <div><span className="text-blue-400">📧 Email:</span> said.elamri.evil@gmail.com</div>
+                        <div><span className="text-blue-400">📧 Email:</span> saiidelamri1@gmail.com</div>
                         <div><span className="text-purple-400">🐙 GitHub:</span> github.com/saidElamri</div>
                         <div><span className="text-blue-300">💼 LinkedIn:</span> linkedin.com/in/saidelamri</div>
                         <div className="text-white/40 text-xs mt-2">Or just open the Contact window! 📮</div>
@@ -305,7 +305,7 @@ const InteractiveTerminal = ({ onHackerMode }) => {
                                 <div className="text-white/60 text-sm mt-1">
                                     Open the Contact window or email me at:
                                 </div>
-                                <div className="text-blue-400 text-sm">said.elamri.evil@gmail.com</div>
+                                <div className="text-blue-400 text-sm">saiidelamri1@gmail.com</div>
                             </div>
                             <div className="text-white/40 text-xs">P.S. You've unlocked an achievement! 🏆</div>
                         </div>

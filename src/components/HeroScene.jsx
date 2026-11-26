@@ -1,154 +1,109 @@
-import React, { useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Sphere, MeshDistortMaterial } from '@react-three/drei';
-import useThemeStore, { themes } from '../stores/themeStore';
+import { useEffect, useRef, useState } from 'react'
 
-// Subtle floating orbs - use theme accent color
-const FloatingOrb = ({ position, size = 1, speed = 1 }) => {
-    const meshRef = useRef();
-    const { currentTheme } = useThemeStore();
-    const theme = themes[currentTheme];
+const circle = Math.PI * 2
+const samples = Array.from({ length: 240 }, (_, index) => {
+  const angle = index * circle / 240
+  const radius = 1.12 + 0.39 * Math.cos(3 * angle)
+  return { angle, x: radius * Math.cos(2 * angle), y: radius * Math.sin(2 * angle), z: 0.45 * Math.sin(3 * angle) }
+})
 
-    useFrame((state) => {
-        if (meshRef.current) {
-            meshRef.current.rotation.x = state.clock.elapsedTime * 0.05 * speed;
-            meshRef.current.rotation.y = state.clock.elapsedTime * 0.08 * speed;
-        }
-    });
+function draw(context, width, height, turn) {
+  context.clearRect(0, 0, width, height)
+  const scale = Math.min(width, height) * 0.25
+  const cosine = Math.cos(turn)
+  const sine = Math.sin(turn)
+  const points = []
+  // Twist a ring of filaments around a trefoil and project it through a fixed camera.
+  for (const { angle, x, y, z } of samples) {
+    for (let strand = 0; strand < 24; strand++) {
+      const phase = strand * circle / 24 + angle * 2
+      const radius = 0.23 * Math.cos(phase)
+      const px = x + radius * Math.cos(2 * angle)
+      const py = y + radius * Math.sin(2 * angle)
+      const pz = z + 0.26 * Math.sin(phase)
+      const depth = pz * cosine - px * sine
+      const perspective = 4.8 / (4.8 - depth)
+      points.push({
+        x: width * 0.5 + (px * cosine + pz * sine) * scale * perspective,
+        y: height * 0.48 + (py * 0.91 - depth * 0.34) * scale * perspective,
+        depth,
+        size: perspective * 1.25,
+        color: Math.round(12 + 7 * Math.sin(angle + phase)),
+        light: Math.max(0.13, 0.45 + depth * 0.35 + Math.sin(phase) * 0.2),
+      })
+    }
+  }
+  points.sort((a, b) => a.depth - b.depth)
+  for (const point of points) {
+    context.fillStyle = `hsl(${point.color + 8} 95% ${43 + point.light * 35}% / ${Math.min(point.light, 1)})`
+    context.fillRect(point.x, point.y, point.size, point.size)
+  }
+}
 
-    return (
-        <Float speed={speed * 0.5} rotationIntensity={0.2} floatIntensity={0.5}>
-            <Sphere ref={meshRef} args={[size, 32, 32]} position={position}>
-                <MeshDistortMaterial
-                    color={theme.accent}
-                    transparent
-                    opacity={0.15}
-                    distort={0.2}
-                    speed={1}
-                    roughness={0.5}
-                />
-            </Sphere>
-        </Float>
-    );
-};
+export default function HeroScene() {
+  const canvasRef = useRef(null)
+  const turnRef = useRef(0.45)
+  const [paused, setPaused] = useState(false)
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
-const FloatingOrbSecondary = ({ position, size = 1, speed = 1 }) => {
-    const meshRef = useRef();
-    const { currentTheme } = useThemeStore();
-    const theme = themes[currentTheme];
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = (event) => setReduced(event.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
 
-    useFrame((state) => {
-        if (meshRef.current) {
-            meshRef.current.rotation.x = state.clock.elapsedTime * 0.05 * speed;
-            meshRef.current.rotation.y = state.clock.elapsedTime * 0.08 * speed;
-        }
-    });
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const context = canvas.getContext('2d')
+    if (!context) return
+    let width = 0
+    let height = 0
+    let frame = 0
+    let lastDraw = 0
+    let visible = false
+    const render = () => draw(context, width, height, turnRef.current)
+    const resize = new ResizeObserver(([entry]) => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
+      width = entry.contentRect.width
+      height = entry.contentRect.height
+      canvas.width = Math.round(width * ratio)
+      canvas.height = Math.round(height * ratio)
+      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      render()
+    })
+    const animate = (now) => {
+      if (lastDraw === 0 || now - lastDraw >= 32) {
+        turnRef.current += lastDraw ? Math.min(now - lastDraw, 64) * 0.00012 : 0
+        lastDraw = now
+        render()
+      }
+      frame = requestAnimationFrame(animate)
+    }
+    const updatePlayback = () => {
+      cancelAnimationFrame(frame)
+      lastDraw = 0
+      if (visible && !document.hidden && !paused && !reduced) frame = requestAnimationFrame(animate)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      updatePlayback()
+    })
+    resize.observe(canvas)
+    observer.observe(canvas)
+    document.addEventListener('visibilitychange', updatePlayback)
+    return () => {
+      resize.disconnect()
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      document.removeEventListener('visibilitychange', updatePlayback)
+    }
+  }, [paused, reduced])
 
-    return (
-        <Float speed={speed * 0.5} rotationIntensity={0.2} floatIntensity={0.5}>
-            <Sphere ref={meshRef} args={[size, 32, 32]} position={position}>
-                <MeshDistortMaterial
-                    color={theme.accentSecondary}
-                    transparent
-                    opacity={0.12}
-                    distort={0.2}
-                    speed={1}
-                    roughness={0.5}
-                />
-            </Sphere>
-        </Float>
-    );
-};
-
-// Subtle particle field
-const Particles = ({ count = 200 }) => {
-    const points = useRef();
-
-    const positions = useMemo(() => {
-        const pos = new Float32Array(count * 3);
-        for (let i = 0; i < count; i++) {
-            pos[i * 3] = (Math.random() - 0.5) * 30;
-            pos[i * 3 + 1] = (Math.random() - 0.5) * 30;
-            pos[i * 3 + 2] = (Math.random() - 0.5) * 30 - 5;
-        }
-        return pos;
-    }, [count]);
-
-    useFrame((state) => {
-        if (points.current) {
-            points.current.rotation.y = state.clock.elapsedTime * 0.01;
-        }
-    });
-
-    return (
-        <points ref={points}>
-            <bufferGeometry>
-                <bufferAttribute
-                    attach="attributes-position"
-                    count={count}
-                    array={positions}
-                    itemSize={3}
-                />
-            </bufferGeometry>
-            <pointsMaterial
-                size={0.015}
-                color="#ffffff"
-                transparent
-                opacity={0.3}
-                sizeAttenuation
-            />
-        </points>
-    );
-};
-
-// Main Scene - uses theme colors
-const Scene = () => {
-    const { currentTheme } = useThemeStore();
-    const theme = themes[currentTheme];
-
-    return (
-        <>
-            <ambientLight intensity={0.1} />
-            <pointLight position={[10, 10, 10]} intensity={0.3} color={theme.accent} />
-            <pointLight position={[-10, -10, -10]} intensity={0.2} color={theme.accentSecondary} />
-
-            {/* Subtle orbs in background */}
-            <FloatingOrb position={[-4, 2, -8]} size={2} speed={0.6} />
-            <FloatingOrbSecondary position={[5, -1, -10]} size={1.5} speed={0.8} />
-            <FloatingOrb position={[0, 3, -12]} size={1.8} speed={0.5} />
-
-            {/* Subtle particles */}
-            <Particles count={150} />
-        </>
-    );
-};
-
-const HeroScene = React.memo(() => {
-    const { currentTheme } = useThemeStore();
-    const theme = themes[currentTheme];
-
-    return (
-        <div className="absolute inset-0 z-0 transition-colors duration-500">
-            <Canvas
-                camera={{ position: [0, 0, 8], fov: 50 }}
-                dpr={[1, 1]}
-                gl={{ antialias: true, alpha: true }}
-                style={{ background: 'transparent' }}
-            >
-                {/* Removed solid background color to allow gradient to show through */}
-                <fog attach="fog" args={[theme.background, 8, 25]} />
-                <Scene />
-            </Canvas>
-
-            {/* Gradient overlay */}
-            <div
-                className="absolute inset-0 pointer-events-none transition-colors duration-500"
-                style={{
-                    background: `linear-gradient(to bottom, transparent, transparent 50%, ${theme.background}80)`
-                }}
-            />
-        </div>
-    );
-});
-
-export default HeroScene;
+  return (
+    <div className="hero-art">
+      <canvas aria-hidden="true" ref={canvasRef} />
+      {!reduced && <button className="motion-button" type="button" onClick={() => setPaused((value) => !value)}>{paused ? 'Play motion' : 'Pause motion'}</button>}
+    </div>
+  )
+}

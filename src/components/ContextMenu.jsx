@@ -16,7 +16,7 @@ const ContextMenu = React.memo(({ toggleWindow, focusWindow }) => {
     const toast = useToast();
 
     const handleCopyEmail = () => {
-        navigator.clipboard.writeText('said.elamri.evil@gmail.com');
+        navigator.clipboard.writeText('saiidelamri1@gmail.com');
         toast.success('Email copied to clipboard!');
     };
 
