@@ -203,6 +203,13 @@ export const projectCategories = [
 ];
 
 export const certificates = [
+  {
+    id: 9,
+    title: "Développeur en Intelligence Artificielle",
+    issuer: "Simplon Maghreb × JobInTech",
+    date: "Sep 2025–Mar 2026",
+    description: "Completed the Artificial Intelligence Developer qualification program."
+  },
   { id: 5, title: "Astronomer Certified for AI Orchestration Fundamentals", issuer: "Astronomer", date: "Oct 2026" },
   { id: 6, title: "Google IT Support Specialization", issuer: "Google", date: "Mar 2026" },
   { id: 7, title: "IT Security: Defense against the digital dark arts", issuer: "Google", date: "Mar 2026" },
