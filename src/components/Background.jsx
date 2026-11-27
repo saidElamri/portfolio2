@@ -77,8 +77,9 @@ export function About() {
         <h2 id="about-title" className="background-title">About me</h2>
         <div className="profile-spread">
           <div className="profile-story">
-            <p className="profile-intro">I build for people who switch languages throughout the day.</p>
-            <p>On Wassit 3amal, a worker in Agadir can register on a phone, read an opening in Arabic, and share it on WhatsApp. That work spans right-to-left layouts, translations, and the APIs behind the interface. I use React on the web and Python and Node.js on the server.</p>
+            <p className="profile-intro">I’m an AI engineer and full-stack developer based in Agadir.</p>
+            <p>I trained in AI development at Simplon Maghreb. At BoviClouds, I work on identifying individual cattle from a phone photo of their muzzle. With AtlasFloodAI, I paired a flood-risk model with an interactive map so people can explore its predictions.</p>
+            <p>I also build web apps from the database to the interface. Aoxi Rentals helps rental agencies track vehicles and reservations. Wassit 3amal connects workers and employers in Souss-Massa across four languages.</p>
             <div className="profile-languages">
               <h3>Languages</h3>
               <dl>
